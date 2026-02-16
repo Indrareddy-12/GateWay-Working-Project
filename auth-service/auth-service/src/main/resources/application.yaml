@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: auth-service
+
+
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: springboot
+    password: system
+    driver-class-name: oracle.jdbc.OracleDriver
+eureka:
+  client:
+    serviceUri:
+      defaultZone: http://localhost:8761/eureka/
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+application:
+  security:
+    jwt:
+      secret-key: cmF0aGVycGxheWJlZXByYWN0aWNlbG93ZXJvbGRlcm1vb25zZWxsdG95dGllYmFyZWM=
+
+server:
+  port: 1004
+
+

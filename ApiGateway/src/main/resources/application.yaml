@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ApiGateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: userService
+              uri: lb://USERSERVICE
+              predicates:
+                - Path=/bank/**
+
+            - id: securityService
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret-key: cmF0aGVycGxheWJlZXByYWN0aWNlbG93ZXJvbGRlcm1vb25zZWxsdG95dGllYmFyZWM=
+
+server:
+  port: 1006
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
